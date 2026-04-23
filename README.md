@@ -1,70 +1,217 @@
-# Getting Started with Create React App
+# React Routing dan Form Lab
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## Overview
 
-## Available Scripts
+Lab ini mendemonstrasikan implementasi konsep dasar React menggunakan:
 
-In the project directory, you can run:
+* React Router (Routing sisi client)
+* Controlled Components (Penanganan Form)
+* Validasi Form
+* Manajemen State dengan Hooks
 
-### `npm start`
+Project ini berfokus pada pembuatan aplikasi multi-halaman sederhana dengan form interaktif dan validasi input.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+---
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Tujuan Pembelajaran
 
-### `npm test`
+Setelah menyelesaikan lab ini, konsep berikut dapat dipahami:
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+* Mengimplementasikan routing menggunakan React Router
+* Mengelola input form menggunakan `useState`
+* Membuat form terkontrol (controlled components)
+* Melakukan validasi input pengguna
+* Menangani submit form dan menampilkan data secara dinamis
 
-### `npm run build`
+---
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Setup Project
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Membuat project:
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```id="dmp4pz"
+npx create-react-app react-routing-forms
+cd react-routing-forms
+npm install react-router-dom
+npm start
+```
 
-### `npm run eject`
+---
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Struktur Project
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```id="qv1t6u"
+src/
+├── components/
+│   ├── Home.js
+│   ├── About.js
+│   ├── Contact.js
+│   ├── Form.js
+├── App.js
+├── index.js
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+---
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## Fitur yang Diimplementasikan
 
-## Learn More
+### 1. Routing — React Router
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+Aplikasi ini:
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+* Menggunakan `BrowserRouter`, `Routes`, dan `Route`
+* Menyediakan navigasi antar halaman:
 
-### Code Splitting
+  * Home
+  * About
+  * Contact
+  * Form
+* Menggunakan `Link` untuk berpindah halaman tanpa reload
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+---
 
-### Analyzing the Bundle Size
+### 2. Form Handling — Controlled Components
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+Form yang dibuat:
 
-### Making a Progressive Web App
+* Menggunakan `useState` untuk mengelola input:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+  * name
+  * email
+  * message
+* Memperbarui state menggunakan `onChange`
+* Menangani submit menggunakan `onSubmit`
 
-### Advanced Configuration
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+### 3. Validasi Form
 
-### Deployment
+Validasi yang diterapkan:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+* Name tidak boleh kosong
+* Email harus mengandung "@"
+* Message tidak boleh kosong
 
-### `npm run build` fails to minify
+Jika tidak valid:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+* Pesan error ditampilkan di bawah input
+* Form tidak akan disubmit
+
+---
+
+### 4. Submit Form
+
+Jika semua input valid:
+
+* Data akan ditampilkan di console browser menggunakan `console.log()`
+
+Contoh output:
+
+```id="89h3n5"
+{
+  name: "yuna",
+  email: "yyy@gmail.com",
+  message: "hello"
+}
+```
+
+---
+
+## Output yang Diharapkan
+
+### Kondisi Awal
+
+Semua field form masih kosong
+
+---
+
+### Kondisi Validasi
+
+Pesan error muncul jika:
+
+* Field kosong
+* Email tidak valid
+
+Contoh:
+
+```id="1q8ozm"
+Name wajib diisi
+Email tidak valid
+Message wajib diisi
+```
+
+---
+
+### Setelah Submit Berhasil
+
+Output di console:
+
+```id="v6k7bc"
+{ name: "yuna", email: "yyy@gmail.com", message: "hello" }
+```
+
+---
+
+## Menjalankan Project
+
+```id="jbn6o5"
+npm install
+npm start
+```
+
+---
+
+## Checklist Validasi
+
+### Routing
+
+✔ Navigasi berjalan dengan baik
+✔ Halaman berpindah tanpa reload
+
+### Form Handling
+
+✔ useState digunakan
+✔ Input terhubung dengan state
+
+### Validasi
+
+✔ Error ditampilkan saat input salah
+✔ Input tidak valid tidak bisa disubmit
+
+### Submit
+
+✔ Data muncul di console
+✔ Hanya submit jika valid
+
+---
+
+## Kendala yang Dihadapi
+
+* Memahami struktur React Router
+* Mengelola banyak state dalam form
+* Membuat validasi yang tepat
+* Mencegah form submit saat data tidak valid
+
+---
+
+## Solusi
+
+* Menggunakan `react-router-dom` untuk routing
+* Menggunakan `useState` untuk mengelola data form
+* Membuat fungsi validasi
+* Menggunakan kondisi untuk mengontrol submit
+
+---
+
+## Teknologi yang Digunakan
+
+* React
+* JavaScript (ES6)
+* React Router DOM
+* Create React App
+
+---
+
+## Author
+
+Yuna
